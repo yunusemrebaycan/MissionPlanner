@@ -50,6 +50,7 @@ using DroneCAN;
 namespace MissionPlanner
 {
     public partial class MainV2 : Form
+
     {
         private static readonly ILog log =
             LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
@@ -627,6 +628,7 @@ namespace MissionPlanner
                 //hide menu items
                 MainV2.instance.FlightPlanner.updateDisplayView();
             }
+            GelidonyaArayuzunuAyarla();
         }
 
 
@@ -1106,7 +1108,14 @@ namespace MissionPlanner
             // save config to test we have write access
             SaveConfig();
         }
+        private void GelidonyaArayuzunuAyarla()
+        {
+            MenuSimulation.Visible = false;
+            MenuHelp.Visible = false;
+            MenuArduPilot.Visible = false;
 
+            Text = "GELÝDONYA ÝDA KONTROL ÝSTASYONU";
+        }
         void cmb_sysid_Click(object sender, EventArgs e)
         {
             MainV2._connectionControl.UpdateSysIDS();
